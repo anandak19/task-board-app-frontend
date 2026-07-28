@@ -1,0 +1,255 @@
+@use 'index' as *;
+
+.dashboard-layout {
+  &__container {
+    height: 100vh;
+    width: 100vw;
+    background-color: $background-section;
+  }
+
+  &__sidenav {
+    width: 260px;
+    background-color: $black;
+    color: $white;
+    display: flex;
+    flex-direction: column;
+    border-right: none !important;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+    z-index: 10;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+
+    ::ng-deep .mat-drawer-inner-container {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+  }
+
+  &__sidenav-brand {
+    display: flex;
+    align-items: center;
+    gap: $spacing-3;
+    padding: $spacing-6 $spacing-6;
+    border-bottom: 1px solid rgba($white, 0.08);
+
+    .dashboard-layout__brand-icon {
+      color: $primary-color;
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dashboard-layout__brand-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, $white 0%, rgba($white, 0.7) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  &__nav-list {
+    flex: 1;
+    padding: $spacing-4 $spacing-3 !important;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-2;
+    overflow-y: auto;
+
+    // Scrollbar styling for the list
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: rgba($white, 0.1);
+      border-radius: 4px;
+    }
+  }
+
+  &__nav-item {
+    display: flex;
+    border-radius: 8px !important;
+    color: rgba($white, 0.7) !important;
+    margin: 0 !important;
+    transition: all 0.2s ease-in-out !important;
+
+    &:hover {
+      background-color: rgba($white, 0.06) !important;
+      color: $white !important;
+      transform: translateX(4px);
+
+      .dashboard-layout__nav-icon {
+        color: $white;
+      }
+    }
+
+    &--active {
+      background-color: $primary-color !important;
+      color: $white !important;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba($primary-color, 0.35);
+
+      .dashboard-layout__nav-icon {
+        color: $white !important;
+      }
+
+      &:hover {
+        background-color: $primary-color-hover !important;
+        transform: none;
+      }
+    }
+
+    &--logout {
+      margin-top: $spacing-2 !important;
+      color: rgba($red, 0.8) !important;
+
+      .dashboard-layout__nav-icon {
+        color: rgba($red, 0.8);
+      }
+
+      &:hover {
+        background-color: rgba($red, 0.1) !important;
+        color: $red !important;
+        
+        .dashboard-layout__nav-icon {
+          color: $red !important;
+        }
+      }
+    }
+  }
+
+  &__nav-item-content {
+    display: flex;
+    align-items: center;
+    gap: $spacing-4;
+    padding: 0 $spacing-2;
+  }
+
+  &__nav-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    color: rgba($white, 0.5);
+    transition: color 0.2s ease-in-out;
+  }
+
+  &__nav-text {
+    color: $white;
+    font-size: 0.95rem;
+    letter-spacing: 0.2px;
+  }
+
+  &__sidenav-footer {
+    padding: $spacing-5 $spacing-4;
+    border-top: 1px solid rgba($white, 0.08);
+    background-color: rgba($black, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-3;
+  }
+
+  &__user-profile {
+    display: flex;
+    align-items: center;
+    gap: $spacing-3;
+    padding: 0 $spacing-2;
+  }
+
+  &__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $primary-color 0%, $primary-color-active 100%);
+    color: $white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  &__user-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__user-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $white;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__user-role {
+    font-size: 0.75rem;
+    color: rgba($white, 0.5);
+  }
+
+  &__content-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background-color: #f8fafc;
+  }
+
+  &__toolbar {
+    background-color: $white !important;
+    color: $black !important;
+    border-bottom: 1px solid $background-division;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    height: 64px;
+    padding: 0 $spacing-6 !important;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__menu-button {
+    margin-right: $spacing-3;
+    color: $secondary-color-active;
+  }
+
+  &__toolbar-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: $black;
+    letter-spacing: -0.2px;
+  }
+
+  &__toolbar-spacer {
+    flex: 1;
+  }
+
+  &__toolbar-action {
+    color: $secondary-color;
+    transition: color 0.2s ease-in-out;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+
+  &__page-main {
+    flex: 1;
+    overflow-y: auto;
+    padding: $spacing-6;
+    position: relative;
+    height: calc(100% - 64px);
+
+    @include respond('sm') {
+      padding: $spacing-4;
+    }
+  }
+}

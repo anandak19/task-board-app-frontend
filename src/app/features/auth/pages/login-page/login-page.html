@@ -1,0 +1,28 @@
+<div class="login">
+  <div class="login__card">
+    <div class="login__header">
+      <h2 class="login__title">Login</h2>
+      <p class="login__subtitle">Welcome back!</p>
+    </div>
+
+    <form class="login__form" [formGroup]="loginForm" (submit)="onSubmit()">
+      <mat-form-field appearance="outline" class="login__form-control">
+        <mat-label>Enter your email</mat-label>
+        <input matInput placeholder="pat@example.com" formControlName="email" required />
+        @if (email.invalid) {
+          <mat-error>{{ emailError }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="login__form-control">
+        <mat-label>Enter your Password</mat-label>
+        <input matInput formControlName="password" type="password" required />
+        @if (password.invalid) {
+          <mat-error>{{ passwordError }}</mat-error>
+        }
+      </mat-form-field>
+
+      <app-button-component>Login</app-button-component>
+    </form>
+  </div>
+</div>
