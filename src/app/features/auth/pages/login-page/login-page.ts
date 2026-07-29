@@ -1,4 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   FormBuilder,
   FormGroup,
@@ -9,6 +10,8 @@ import {
 } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { Router } from '@angular/router';
+import { ILoginData } from '@features/auth/interfaces/auth.interface';
 import { AuthService } from '@features/auth/services/auth/auth-service';
 import { ButtonComponent } from '@shared/components/ui/button-component/button-component';
 
@@ -21,11 +24,13 @@ import { ButtonComponent } from '@shared/components/ui/button-component/button-c
 export class LoginPage {
   private _fb = inject(NonNullableFormBuilder);
 
-  private _authServie = inject(AuthService)
+  private _authServie = inject(AuthService);
+  private _destroyRef = inject(DestroyRef);
+  private router = inject(Router);
 
   readonly loginForm = this._fb.group({
-    email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required, Validators.minLength(8)]],
+    email: ['', [Validators.required]],
+    password: ['', [Validators.required]],
   });
 
   // Controls
@@ -76,6 +81,23 @@ export class LoginPage {
       return;
     }
 
-    console.log(this.loginForm.getRawValue());
+    const data = this.loginForm.getRawValue();
+    const loginData: ILoginData = {
+      email: data.email,
+      password: data.password,
+    };
+
+    this._authServie
+      .login(loginData)
+      .pipe(takeUntilDestroyed(this._destroyRef))
+      .subscribe({
+        next: (res) => {
+          console.log(res);
+          this.router.navigate(['/board']);
+        },
+        error: (err) => {
+          console.log(err);
+        },
+      });
   }
 }
