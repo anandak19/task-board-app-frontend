@@ -1,1 +1,39 @@
-<p>kanban-board-page works!</p>
+<div class="board">
+  <div class="board__header">
+    <p>Kanban Board</p>
+    <app-button-component (clickEvent)="openCreateTaskModal()">Create Task</app-button-component>
+  </div>
+
+  @if (userBoard()) {
+    <div class="board__columns-wrapper">
+      <div class="board__column">
+        <div class="board__column-header">
+          <p>Back Log</p>
+        </div>
+        <div class="board__column-cards">
+          <app-task-card-component taskTitle="Task 1"></app-task-card-component>
+          <app-task-card-component taskTitle="Task 2"></app-task-card-component>
+        </div>
+      </div>
+      <div class="board__column">
+        <div class="board__column-header">
+          <p>Planned</p>
+        </div>
+      </div>
+      <div class="board__column">
+        <div class="board__column-header">
+          <p>In Progress</p>
+        </div>
+      </div>
+      <div class="board__column">
+        <div class="board__column-header">
+          <p>Completed</p>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="board__no-board">
+      <app-button-component (clickEvent)="createBoard()">Create Board</app-button-component>
+    </div>
+  }
+</div>

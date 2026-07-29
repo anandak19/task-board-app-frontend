@@ -1,0 +1,116 @@
+<div class="task-form-modal">
+  <h2 mat-dialog-title class="task-form-modal__title">
+    Create Task
+  </h2>
+
+  <mat-dialog-content class="task-form-modal__content">
+    <form class="task-form-modal__form" [formGroup]="taskForm">
+
+      <!-- Task Title -->
+      <mat-form-field appearance="outline" class="task-form-modal__field">
+        <mat-label>Task Title</mat-label>
+        <input
+          matInput
+          formControlName="title"
+          placeholder="Enter task title">
+      </mat-form-field>
+
+      <!-- Description -->
+      <mat-form-field appearance="outline" class="task-form-modal__field">
+        <mat-label>Description</mat-label>
+        <textarea
+          matInput
+          rows="4"
+          formControlName="description"
+          placeholder="Enter task description">
+        </textarea>
+      </mat-form-field>
+
+      <!-- Story Points -->
+      <mat-form-field appearance="outline" class="task-form-modal__field">
+        <mat-label>Story Points</mat-label>
+        <input
+          matInput
+          type="number"
+          min="1"
+          formControlName="storyPoints">
+      </mat-form-field>
+
+      <!-- Priority -->
+      <mat-form-field appearance="outline" class="task-form-modal__field">
+        <mat-label>Priority</mat-label>
+        <mat-select formControlName="priority">
+          <mat-option value="LOW">Low</mat-option>
+          <mat-option value="MEDIUM">Medium</mat-option>
+          <mat-option value="HIGH">High</mat-option>
+          <mat-option value="CRITICAL">Critical</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Planned Date -->
+      <mat-form-field appearance="outline" class="task-form-modal__field">
+        <mat-label>Planned Date</mat-label>
+        <input
+          matInput
+          [matDatepicker]="plannedPicker"
+          formControlName="plannedDate">
+
+        <mat-datepicker-toggle
+          matSuffix
+          [for]="plannedPicker">
+        </mat-datepicker-toggle>
+
+        <mat-datepicker #plannedPicker></mat-datepicker>
+      </mat-form-field>
+
+      <!-- Due Date -->
+      <mat-form-field appearance="outline" class="task-form-modal__field">
+        <mat-label>Due Date</mat-label>
+        <input
+          matInput
+          [matDatepicker]="duePicker"
+          formControlName="dueDate">
+
+        <mat-datepicker-toggle
+          matSuffix
+          [for]="duePicker">
+        </mat-datepicker-toggle>
+
+        <mat-datepicker #duePicker></mat-datepicker>
+      </mat-form-field>
+
+      <!-- Status -->
+      <mat-form-field appearance="outline" class="task-form-modal__field">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status">
+          <mat-option value="BACKLOG">Backlog</mat-option>
+          <mat-option value="PLANNED">Planned</mat-option>
+          <mat-option value="IN_PROGRESS">In Progress</mat-option>
+          <mat-option value="COMPLETED">Completed</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions
+    align="end"
+    class="task-form-modal__actions">
+
+    <button
+      mat-button
+      class="task-form-modal__button task-form-modal__button--cancel"
+      (click)="closeModal()">
+      Cancel
+    </button>
+
+    <button
+      mat-flat-button
+      color="primary"
+      class="task-form-modal__button task-form-modal__button--save"
+      (click)="saveTask()">
+      Save
+    </button>
+
+  </mat-dialog-actions>
+</div>

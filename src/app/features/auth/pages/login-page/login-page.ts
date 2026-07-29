@@ -14,6 +14,7 @@ import { Router } from '@angular/router';
 import { ILoginData } from '@features/auth/interfaces/auth.interface';
 import { AuthService } from '@features/auth/services/auth/auth-service';
 import { ButtonComponent } from '@shared/components/ui/button-component/button-component';
+import { noWhiteSpaceValidator } from '@shared/utils/input-validators';
 
 @Component({
   selector: 'app-login-page',
@@ -29,7 +30,7 @@ export class LoginPage {
   private router = inject(Router);
 
   readonly loginForm = this._fb.group({
-    email: ['', [Validators.required]],
+    email: ['', [Validators.required, noWhiteSpaceValidator()]],
     password: ['', [Validators.required]],
   });
 
@@ -54,6 +55,10 @@ export class LoginPage {
 
     if (this.email.hasError('email')) {
       return 'Please enter a valid email address.';
+    }
+
+    if(this.email.hasError('noWhiteSpace')) {
+      return 'Email cannot contain whitespace.';
     }
 
     return null;
@@ -92,7 +97,6 @@ export class LoginPage {
       .pipe(takeUntilDestroyed(this._destroyRef))
       .subscribe({
         next: (res) => {
-          console.log(res);
           this.router.navigate(['/board']);
         },
         error: (err) => {

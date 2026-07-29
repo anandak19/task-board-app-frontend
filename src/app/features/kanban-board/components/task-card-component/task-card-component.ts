@@ -1,0 +1,11 @@
+import { Component, Input } from '@angular/core';
+
+@Component({
+  selector: 'app-task-card-component',
+  imports: [],
+  templateUrl: './task-card-component.html',
+  styleUrl: './task-card-component.scss',
+})
+export class TaskCardComponent {
+  @Input() taskTitle: string = '';
+}

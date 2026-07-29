@@ -6,6 +6,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AuthService } from '@features/auth/services/auth/auth-service';
 
 @Component({
   selector: 'app-dashboard-layout',
@@ -26,6 +27,7 @@ export class DashboardLayout {
   isHandset = signal<boolean>(false);
   isSideNavOpen = signal<boolean>(false);
   private _breakpointObserver = inject(BreakpointObserver);
+  private _authService = inject(AuthService);
 
   constructor() {
     this._breakpointObserver.observe([Breakpoints.Handset]).subscribe((result) => {
@@ -41,5 +43,9 @@ export class DashboardLayout {
     if (this.isHandset()) {
       this.isSideNavOpen.set(false);
     }
+  }
+
+  logout(){
+    this._authService.logout();
   }
 }

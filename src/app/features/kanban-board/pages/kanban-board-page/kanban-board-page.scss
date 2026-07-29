@@ -1,0 +1,141 @@
+@use 'index' as *;
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem;
+  height: 100%;
+  background: $background;
+  box-sizing: border-box;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    p {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: $background-text;
+    }
+  }
+
+  &__columns-wrapper {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(280px, 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    min-height: 550px;
+    border-radius: 12px;
+    padding: 1rem;
+    border: 1px solid $background-division;
+    transition: all .2s ease;
+    overflow: hidden;
+
+    &:nth-child(1) {
+      background: $backlog-bg;
+
+      &::before {
+        background: $backlog;
+      }
+    }
+
+    &:nth-child(2) {
+      background: $planned-bg;
+
+      &::before {
+        background: $planned;
+      }
+    }
+
+    &:nth-child(3) {
+      background: $progress-bg;
+
+      &::before {
+        background: $progress;
+      }
+    }
+
+    &:nth-child(4) {
+      background: $completed-bg;
+
+      &::before {
+        background: $completed;
+      }
+    }
+  }
+
+  &__column-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-3;
+    p{
+      font-size: $font-size-md;
+      font-weight: 600;  
+    }
+  }
+
+  &__column-cards{
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-2;
+    overflow-y: auto;
+    max-height: 100%;
+  }
+
+  &__no-board {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+@include respond("lg") {
+  .board {
+    &__columns-wrapper {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+/* sm <= 768px */
+@include respond("sm") {
+  .board {
+    padding: .75rem;
+
+    &__header p {
+      font-size: 1.25rem;
+    }
+
+    &__columns-wrapper {
+      grid-template-columns: 1fr;
+    }
+
+    &__column {
+      min-height: 400px;
+    }
+  }
+}
+
+/* xs <= 480px */
+@include respond("xs") {
+  .board {
+    padding: .5rem;
+
+    &__columns-wrapper {
+      gap: .75rem;
+    }
+
+    &__column {
+      padding: .75rem;
+      min-height: 320px;
+    }
+  }
+}

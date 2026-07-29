@@ -41,21 +41,27 @@
           <span class="dashboard-layout__nav-text">Tasks List</span>
         </span>
       </a>
+
+      <a
+        mat-list-item
+        routerLink="/settings"
+        routerLinkActive="dashboard-layout__nav-item--active"
+        (click)="closeSideNavOnMobile()"
+        class="dashboard-layout__nav-item"
+      >
+        <span class="dashboard-layout__nav-item-content">
+          <mat-icon class="dashboard-layout__nav-icon">settings</mat-icon>
+          <span class="dashboard-layout__nav-text">Settings</span>
+        </span>
+      </a>
     </mat-nav-list>
 
     <!-- Sidenav Footer with User Profile and Logout -->
     <div class="dashboard-layout__sidenav-footer">
-      <div class="dashboard-layout__user-profile">
-        <div class="dashboard-layout__avatar">JD</div>
-        <div class="dashboard-layout__user-info">
-          <span class="dashboard-layout__user-name">John Doe</span>
-          <span class="dashboard-layout__user-role">Member</span>
-        </div>
-      </div>
       <a
         mat-list-item
-        routerLink="/login"
         class="dashboard-layout__nav-item dashboard-layout__nav-item--logout"
+        (click)="logout()"
       >
         <span class="dashboard-layout__nav-item-content">
           <mat-icon class="dashboard-layout__nav-icon">logout</mat-icon>
@@ -87,9 +93,6 @@
         }
       </span>
       <div class="dashboard-layout__toolbar-spacer"></div>
-      <button mat-icon-button class="dashboard-layout__toolbar-action" aria-label="Settings">
-        <mat-icon>settings</mat-icon>
-      </button>
     </mat-toolbar>
 
     <!-- Main Inner Page Component Outlet -->
